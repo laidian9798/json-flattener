@@ -46,7 +46,9 @@ function walk(obj, prefix) {
     const col = prefix === '' ? k : prefix + '.' + k;
     let val;
     if (typeof v === 'string') {
-      val = esc(v);
+      // Empty strings are common in sparse data and never need quoting;
+      // skip the regex scan for them entirely.
+      val = v === '' ? '' : esc(v);
     } else if (v === null) {
       val = '';
     } else if (typeof v === 'object') {
